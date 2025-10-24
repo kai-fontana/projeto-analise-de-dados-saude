@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Busca Open Food Facts</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; color: white;}
+        .resultado { border: 2px solid #008080; border-radius: 5px; padding: 13px; margin-bottom: 8px; background-color: #4682B4; white-space: pre-wrap; }
+        h1 { color: #008080; }
+        form { margin-bottom: 50px; }
+        button { color: white; border: 2px solid #008080; border-radius: 8px; padding: 5px; background-color: #4682B4}
+        input { padding: 6px; border-radius: 10px; background-color: #ADD8E6}
+    </style>
+</head>
+<body>
+<h1>Busca de Produtos</h1>
+
+<form action="/" method="GET">
+    <input type="text" name="q" th:value="${termoPesquisa}" placeholder="Digite o nome do produto..." size="70" required>
+    <button type="submit">Pesquisar</button>
+</form>
+
+<div th:if="${textosFormatados != null and not #lists.isEmpty(textosFormatados)}">
+    <h2>Resultados para "<span th:text="${termoPesquisa}"></span>"</h2>
+
+    <div th:each="texto : ${textosFormatados}" class="resultado">
+        <p th:text="${texto}"></p>
+    </div>
+</div>
+
+<div th:if="${termoPesquisa != null and #lists.isEmpty(textosFormatados)}">
+    <p>Nenhum resultado encontrado para "<span th:text="${termoPesquisa}"></span>".</p>
+</div>
+
+<div th:if="${termoPesquisa == null or termoPesquisa.isEmpty()}">
+    <p>Use o campo acima para pesquisar um produto.</p>
+</div>
+
+</body>
+</html>

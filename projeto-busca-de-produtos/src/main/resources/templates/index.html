@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org"> <!--diz que "th" representa algo a ser substituido pelo que tá no java-->
+<head>
+    <meta charset="UTF-8">
+    <title>Busca Open Food Facts</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; color: white;}
+        .resultado { border: 2px solid #008080; border-radius: 5px; padding: 13px; margin-bottom: 8px; background-color: #4682B4; white-space: pre-wrap; }
+        h1 { color: #008080; }
+        form { margin-bottom: 50px; }
+        button { color: white; border: 2px solid #008080; border-radius: 8px; padding: 5px; background-color: #4682B4}
+        input { padding: 6px; border-radius: 10px; background-color: #ADD8E6}
+    </style>
+</head>
+<body>
+<h1>Busca de Produtos</h1>
+
+<!-- define que os do "formulario" serão enviados usando GET pro caminho padrao 8080-->
+<form action="/" method="GET">
+    <!--ajeita a barra de pesquisa e garante que ela mantenha o termo apos o envio-->
+    <!--permite que o controller capture o valor usando @RequestParam(name = "q")-->
+    <input type="text" name="q" th:value="${termoPesquisa}" placeholder="Digite o nome do produto..." size="70" required>
+    <button type="submit">Pesquisar</button>
+</form>
+
+<!--usei para mostrar a lista de resultados so se ela tiver algo ou nao for nula-->
+<div th:if="${textosFormatados != null and not #lists.isEmpty(textosFormatados)}">
+    <h2>Resultados para "<span th:text="${termoPesquisa}"></span>"</h2>
+
+    <!-- estrutura de repetição estilo for-each, repetindo o bloco de codigo para cada item da lista -->
+    <div th:each="texto : ${textosFormatados}" class="resultado">
+        <p th:text="${texto}"></p>
+    </div>
+</div>
+
+<div th:if="${termoPesquisa != null and #lists.isEmpty(textosFormatados)}"> <!--usei algo nativo do thymeleaf "#lists" para ver se a lista tem algo-->
+    <p>Nenhum resultado encontrado para "<span th:text="${termoPesquisa}"></span>".</p>
+</div>
+
+<div th:if="${termoPesquisa == null or termoPesquisa.isEmpty()}">
+    <p>Use o campo acima para pesquisar um produto.</p>
+</div>
+
+</body>
+</html>
